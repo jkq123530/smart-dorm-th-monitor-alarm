@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智慧寝室环境监测</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">DORM</div>
+        <div>
+            <h1>智慧寝室环境监测</h1>
+            <p>温湿度实时监测 · 超阈值告警 · 远程控制</p>
+        </div>
+    </div>
+    <div class="top-status">
+        <span id="connDot" class="dot"></span>
+        <span id="connText">连接中</span>
+        <span class="divider"></span>
+        <span id="clock">--:--:--</span>
+    </div>
+</header>
+
+<main>
+    <section class="stats">
+        <div class="stat">
+            <span class="stat-label">在线节点</span>
+            <strong id="statOnline">-</strong>
+            <span class="stat-sub" id="statTotal">共 - 个</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">平均温度</span>
+            <strong id="statTemp">-</strong>
+            <span class="stat-sub">在线节点均值</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">平均湿度</span>
+            <strong id="statHum">-</strong>
+            <span class="stat-sub">在线节点均值</span>
+        </div>
+        <div class="stat alert-stat">
+            <span class="stat-label">当前告警</span>
+            <strong id="statAlarms">-</strong>
+            <span class="stat-sub">阈值越界节点</span>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="main-col">
+            <div class="section-head">
+                <h2>寝室节点</h2>
+                <div class="head-actions">
+                    <button id="btnDiscover" class="btn ghost">立即发现</button>
+                    <span id="lastUpdate" class="muted">--</span>
+                </div>
+            </div>
+            <div id="deviceGrid" class="device-grid">
+                <div class="empty">正在加载节点数据...</div>
+            </div>
+
+            <div class="card chart-card">
+                <div class="card-head">
+                    <h2>历史曲线 <span id="chartTitle" class="muted">未选择节点</span></h2>
+                    <div class="legend">
+                        <span class="legend-item temp">温度 °C</span>
+                        <span class="legend-item hum">湿度 %</span>
+                    </div>
+                </div>
+                <canvas id="chart" height="280"></canvas>
+                <div id="chartEmpty" class="chart-empty">点击节点卡片上的“查看曲线”显示最近 10 分钟数据</div>
+            </div>
+        </div>
+
+        <aside class="side-col">
+            <div class="card">
+                <div class="card-head">
+                    <h2>告警阈值</h2>
+                </div>
+                <form id="settingsForm" class="settings">
+                    <label>温度上限 (°C)<input id="tempHigh" type="number" step="0.1" required></label>
+                    <label>温度下限 (°C)<input id="tempLow" type="number" step="0.1" required></label>
+                    <label>湿度上限 (%)<input id="humHigh" type="number" step="0.1" required></label>
+                    <label>湿度下限 (%)<input id="humLow" type="number" step="0.1" required></label>
+                    <button class="btn primary" type="submit">保存阈值</button>
+                    <p class="hint">修改立即生效，并写入数据库。</p>
+                </form>
+            </div>
+
+            <div class="card events-card">
+                <div class="card-head">
+                    <h2>告警事件</h2>
+                    <span class="muted" id="eventCount">0 条</span>
+                </div>
+                <ul id="eventList" class="event-list">
+                    <li class="empty">暂无事件</li>
+                </ul>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
